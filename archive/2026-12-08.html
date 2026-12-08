@@ -1,0 +1,336 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>데일리 브리핑 · 2026.12.08</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Nanum+Myeongjo:wght@400;700;800&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
+<style>
+:root{
+  --bg:#E7EBEF;
+  --surface:#FBFCFD;
+  --ink:#111820;
+  --ink-2:#4A5866;
+  --ink-3:#8A97A3;
+  --rule:#C8D2DA;
+  --sky:#1C6E9E;
+  --market:#A63D28;
+  --ai:#57468C;
+  --pos:#C0392B;
+  --neg:#1F6FB2;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{-webkit-text-size-adjust:100%}
+body{
+  background:var(--bg);
+  color:var(--ink);
+  font-family:Pretendard,-apple-system,BlinkMacSystemFont,'Apple SD Gothic Neo',sans-serif;
+  font-size:16px;line-height:1.65;
+  padding:0 20px 72px;
+  -webkit-font-smoothing:antialiased;
+}
+.wrap{max-width:760px;margin:0 auto}
+
+/* ---------- masthead ---------- */
+.masthead{padding:44px 0 22px;border-bottom:2px solid var(--ink)}
+.kicker{
+  font-family:'IBM Plex Mono',monospace;font-size:11px;letter-spacing:.22em;
+  text-transform:uppercase;color:var(--ink-3);margin-bottom:14px;
+}
+.masthead h1{
+  font-family:'Nanum Myeongjo',serif;font-weight:800;
+  font-size:clamp(34px,9vw,54px);line-height:1.05;letter-spacing:-.02em;
+}
+.masthead .date{
+  display:flex;flex-wrap:wrap;gap:6px 16px;align-items:baseline;
+  margin-top:14px;font-family:'IBM Plex Mono',monospace;font-size:13px;color:var(--ink-2);
+}
+.masthead .date b{font-weight:600;color:var(--ink)}
+
+/* ---------- ledger (signature) ---------- */
+.ledger{
+  display:grid;grid-template-columns:1fr;
+  border-bottom:1px solid var(--rule);
+}
+.ledger .cell{
+  display:grid;grid-template-columns:70px 1fr;gap:16px;align-items:baseline;
+  padding:18px 0;border-bottom:1px solid var(--rule);
+}
+.ledger .cell:last-child{border-bottom:none}
+.ledger .tag{
+  font-family:'IBM Plex Mono',monospace;font-size:10px;letter-spacing:.16em;
+  text-transform:uppercase;padding-top:6px;
+}
+.ledger .tag.sky{color:var(--sky)}
+.ledger .tag.market{color:var(--market)}
+.ledger .tag.ai{color:var(--ai)}
+.ledger .figure{
+  font-family:'IBM Plex Mono',monospace;font-weight:600;
+  font-size:clamp(22px,6vw,30px);line-height:1.2;letter-spacing:-.02em;
+}
+.ledger .sub{font-size:13.5px;color:var(--ink-2);margin-top:3px}
+
+/* ---------- sections ---------- */
+section{margin-top:52px}
+.head{
+  display:flex;align-items:center;gap:12px;
+  padding-bottom:10px;margin-bottom:22px;border-bottom:1px solid var(--ink);
+}
+.spine{width:5px;height:26px;border-radius:1px;flex:none}
+.s-sky .spine{background:var(--sky)}
+.s-market .spine{background:var(--market)}
+.s-ai .spine{background:var(--ai)}
+.head h2{font-family:'Nanum Myeongjo',serif;font-size:24px;font-weight:800;letter-spacing:-.01em}
+.head .en{
+  margin-left:auto;font-family:'IBM Plex Mono',monospace;font-size:10px;
+  letter-spacing:.18em;text-transform:uppercase;color:var(--ink-3);
+}
+
+.card{background:var(--surface);border:1px solid var(--rule);border-radius:3px;padding:20px}
+.card + .card{margin-top:12px}
+
+/* weather */
+.wx{display:grid;grid-template-columns:1fr 1fr;gap:1px;background:var(--rule);border:1px solid var(--rule);border-radius:3px;overflow:hidden}
+.wx div{background:var(--surface);padding:18px 16px}
+.wx .lab{font-family:'IBM Plex Mono',monospace;font-size:10px;letter-spacing:.16em;color:var(--ink-3);text-transform:uppercase}
+.wx .val{font-family:'IBM Plex Mono',monospace;font-size:26px;font-weight:600;margin-top:6px;letter-spacing:-.02em}
+.wx .note{font-size:13px;color:var(--ink-2);margin-top:2px}
+.advice{
+  margin-top:12px;padding:14px 16px;border-left:4px solid var(--sky);
+  background:var(--surface);font-size:14.5px;color:var(--ink-2);
+}
+.advice b{color:var(--ink);font-weight:600}
+
+/* market table */
+table{width:100%;border-collapse:collapse;background:var(--surface);border:1px solid var(--rule);border-radius:3px}
+th,td{padding:13px 14px;text-align:right;border-bottom:1px solid var(--rule);font-family:'IBM Plex Mono',monospace;font-size:14px}
+th{
+  font-size:10px;letter-spacing:.14em;text-transform:uppercase;color:var(--ink-3);
+  font-weight:500;background:transparent;
+}
+th:first-child,td:first-child{text-align:left;font-family:Pretendard,sans-serif;font-size:14.5px;font-weight:600}
+tr:last-child td{border-bottom:none}
+.up{color:var(--pos)}
+.down{color:var(--neg)}
+.closed{color:var(--ink-3);font-size:11px;font-weight:500}
+
+/* ai list */
+ol.news{list-style:none;counter-reset:n}
+ol.news li{
+  counter-increment:n;background:var(--surface);border:1px solid var(--rule);
+  border-radius:3px;padding:18px 20px 18px 20px;position:relative;
+}
+ol.news li + li{margin-top:10px}
+ol.news li::before{
+  content:counter(n,decimal-leading-zero);
+  font-family:'IBM Plex Mono',monospace;font-size:10px;letter-spacing:.1em;
+  color:var(--ai);display:block;margin-bottom:8px;
+}
+ol.news h3{font-size:16.5px;font-weight:700;line-height:1.45;letter-spacing:-.01em}
+ol.news p{font-size:14px;color:var(--ink-2);margin-top:6px}
+.stamp{
+  display:inline-block;margin-top:10px;font-family:'IBM Plex Mono',monospace;
+  font-size:10px;letter-spacing:.12em;text-transform:uppercase;color:var(--ink-3);
+  border:1px solid var(--rule);border-radius:2px;padding:3px 8px;
+}
+
+/* takeaway */
+.takeaway{
+  margin-top:52px;background:var(--ink);color:#E7EBEF;border-radius:3px;padding:28px 24px;
+}
+.takeaway .en{font-family:'IBM Plex Mono',monospace;font-size:10px;letter-spacing:.2em;text-transform:uppercase;color:#8A97A3}
+.takeaway h2{font-family:'Nanum Myeongjo',serif;font-size:22px;font-weight:800;margin:10px 0 14px}
+.takeaway ul{list-style:none}
+.takeaway li{padding-left:18px;position:relative;font-size:15px;color:#C8D2DA;margin-top:9px}
+.takeaway li::before{content:"—";position:absolute;left:0;color:#5A6874}
+
+/* sources */
+.sources{margin-top:44px;padding-top:20px;border-top:1px solid var(--rule)}
+.sources h4{font-family:'IBM Plex Mono',monospace;font-size:10px;letter-spacing:.2em;text-transform:uppercase;color:var(--ink-3);margin-bottom:12px}
+.sources a{display:block;color:var(--ink-2);font-size:13.5px;text-decoration:none;padding:5px 0;border-bottom:1px dotted var(--rule)}
+.sources a:hover,.sources a:focus{color:var(--sky)}
+footer{margin-top:36px;font-size:12.5px;color:var(--ink-3);line-height:1.7}
+
+@media(min-width:640px){
+  .ledger{grid-template-columns:repeat(3,1fr);gap:0}
+  .ledger .cell{
+    grid-template-columns:1fr;gap:0;border-bottom:none;border-right:1px solid var(--rule);
+    padding:22px 20px 22px 0;
+  }
+  .ledger .cell:first-child{padding-left:0}
+  .ledger .cell:not(:first-child){padding-left:20px}
+  .ledger .cell:last-child{border-right:none}
+  .ledger .tag{padding-top:0;margin-bottom:8px}
+}
+@media(prefers-reduced-motion:no-preference){
+  .card,ol.news li,.wx,table{animation:rise .5s ease both}
+  @keyframes rise{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+    <header class="masthead">
+    <div class="kicker">Daily Brief · Suwon</div>
+    <h1>오늘의 종합 브리핑</h1>
+    <div class="date">
+      <span><b>2026년 12월 8일</b> 화요일 · 국내 12/7(월) · 미국 12/7(월·현지) 종가 기준</span>
+      <span>날씨 · 증시 · AI</span>
+    </div>
+  </header>
+  <div class="ledger">
+    <div class="cell">
+      <div class="tag sky">Weather</div>
+      <div>
+        <div class="figure">수원 10° / 8°</div>
+        <div class="sub">흐리고 비 · 늦은 오후 그침 · 내일 새벽 다시 비</div>
+      </div>
+    </div>
+    <div class="cell">
+      <div class="tag market">Market</div>
+      <div>
+        <div class="figure">코스피 5,223.94 (-0.34%)</div>
+        <div class="sub">12/7(월) 종가 · 코스닥 707.27(-0.58%) · 환율 1,314.4원</div>
+      </div>
+    </div>
+    <div class="cell">
+      <div class="tag ai">AI</div>
+      <div>
+        <div class="figure">엔비디아 보고서 마감 D-1, 기술주 사흘째 약세</div>
+        <div class="sub">엔비디아·MS·오픈AI·노션 에이전트 데이터 연합 · 네카오 AI 비서 경쟁</div>
+      </div>
+    </div>
+  </div>
+  <section class="s-sky">
+    <div class="head"><span class="spine"></span><h2>날씨</h2><span class="en">Suwon, Gyeonggi</span></div>
+    <div class="wx">
+      <div>
+        <div class="lab">오늘 · 12/8 (화)</div>
+        <div class="val">10° / 8°</div>
+        <div class="note">아침 최저 8도, 낮 최고 10도로 일교차가 거의 없는 흐린 날입니다(한 매체는 낮 최고 11도로 예보). 오전 7시 영통구 관측은 8.2도, 습도 95%였습니다</div>
+      </div>
+      <div>
+        <div class="lab">내일 · 12/9 (수)</div>
+        <div class="val">8° / 4°</div>
+        <div class="note">수원 단독 예보는 확인 불가. 수도권 기준 아침 4~7도, 낮 6~8도로 오늘보다 2~4도 낮습니다. 경기남부는 새벽부터 다시 비가 시작돼 오전에 도 전역으로 번질 전망입니다(예상 5~10㎜). 다음 주부터는 영하권 예보가 나옵니다</div>
+      </div>
+      <div>
+        <div class="lab">강수</div>
+        <div class="val" style="font-size:22px">비 → 늦은 오후 그침</div>
+        <div class="note">어제부터 이어진 겨울비가 오늘도 내리다가 수도권은 늦은 오후부터 대체로 그칠 것으로 예보됐습니다. 다만 비가 그치는 시간은 잠깐이고, 내일 새벽 경기남부부터 다시 비가 옵니다</div>
+      </div>
+      <div>
+        <div class="lab">바람 · 자외선</div>
+        <div class="val" style="font-size:22px">바람 약함</div>
+        <div class="note">수원 지역 예보상 바람은 약한 편입니다. 정확한 풍속과 자외선 지수는 확인 불가입니다(종일 흐리고 비가 와 자외선은 낮을 가능성이 큽니다)</div>
+      </div>
+    </div>
+    <div class="advice">
+      <b>오늘 챙길 것.</b> 출근길에는 아직 비가 오니 우산을 챙기세요. 오후 늦게 그치더라도 내일 새벽 다시 비가 오고 기온도 내려가니, 우산은 사무실에 두고 오는 편이 낫습니다. 습도가 높아 체감상 눅눅하고, 내일부터는 겉옷을 한 겹 더 챙기세요.
+    </div>
+  </section>
+  <section class="s-market">
+    <div class="head"><span class="spine"></span><h2>증시</h2><span class="en">Latest Close</span></div>
+    <table>
+      <thead>
+        <tr><th>지표</th><th>종가</th><th>등락</th></tr>
+      </thead>
+      <tbody>
+        <tr><td>코스피 <span class="closed">12/7(월) 종가</span></td><td>5,223.94</td><td class="down">-17.61 (-0.34%)</td></tr>
+        <tr><td>코스닥 <span class="closed">12/7(월) 종가</span></td><td>707.27</td><td class="down">-4.12 (-0.58%)</td></tr>
+        <tr><td>원/달러 <span class="closed">12/7(월) 주간 마감</span></td><td>1,314.4원</td><td class="down">-8.3원</td></tr>
+        <tr><td>다우 <span class="closed">12/7(월·현지) 종가</span></td><td>50,420.61</td><td class="down">-340.18 (-0.67%)</td></tr>
+        <tr><td>S&amp;P500 <span class="closed">12/7(월·현지) 종가</span></td><td>7,222.54</td><td class="down">-74.53 (-1.02%)</td></tr>
+        <tr><td>나스닥 <span class="closed">12/7(월·현지) 종가</span></td><td>23,826.04</td><td class="down">-360.74 (-1.49%)</td></tr>
+      </tbody>
+    </table>
+    <p class="closed" style="margin-top:8px">브리핑 작성 시점(화 오전)에는 국내 장이 열리기 전후이므로, 표의 수치는 직전 거래일 종가(국내 12/7 월, 뉴욕 12/7 월·현지)입니다. 나스닥 등락폭은 전 거래일 종가(24,186.78)와의 차이로 계산했고, 종가를 23,826.03으로 적은 매체도 있습니다. 환율은 집계 시점에 따라 1,314.1원으로 보도되기도 했습니다. 원/달러 하락은 원화 강세를 뜻합니다. 표의 색은 한국식(상승 빨강, 하락 파랑)입니다.</p>
+    <div class="card" style="margin-top:12px">
+      <h3 style="font-size:16px;font-weight:700;margin-bottom:8px">어제 무슨 일이 있었나</h3>
+      <p style="font-size:14.5px;color:var(--ink-2)">코스피는 장중 1.9%까지 올랐다가 반도체 대형주가 밀리면서 결국 약보합으로 끝났습니다. 외국인(-5,863억 원)과 기관(-3,040억 원)이 함께 팔았습니다. 뉴욕에서는 테슬라와 스페이스X가 기업가치 평가 등 조건을 맞추지 못해 합병 협상을 끝냈다고 밝히면서 테슬라가 10.36% 급락했고, 엔비디아도 보고서 지연 우려에 5.72% 내렸습니다. 3대 지수는 11월 25일 이후 최저 수준입니다. 이번 주 수요일(현지) 연준 금리 결정을 앞두고 추가 긴축 경계도 거론됩니다. 오늘 국내 장은 뉴욕 기술주 약세를 얼마나 반영할지, 반도체주 수급이 돌아설지가 관전 포인트입니다.</p>
+    </div>
+  </section>
+  <section class="s-ai">
+    <div class="head"><span class="spine"></span><h2>AI 최신 뉴스</h2><span class="en">Last 72h</span></div>
+    <ol class="news">
+      <li>
+        <h3>엔비디아 분기보고서 마감 하루 앞…주가 이틀 새 두 자릿수 하락</h3>
+        <p>엔비디아는 지난 4일 7.8% 떨어진 데 이어 7일(현지)에도 5.72% 하락했습니다. 회사는 재무 내부통제에 중대한 결함이 있다고 밝히고 보고서를 9일(현지)까지 내겠다고 했는데, 이사회는 CEO 이해상충 의혹과 수출통제 품목 출하 문제를 함께 조사 중입니다. 기한 내 제출 여부가 반도체 심리의 분기점이 될 전망입니다.</p>
+        <span class="stamp">해외 · 12/7(현지) 장 마감 · 실적·공시</span>
+      </li>
+      <li>
+        <h3>엔비디아·MS·오픈AI·노션, AI 에이전트 간 데이터 호환 연합 추진</h3>
+        <p>로이터를 인용한 국내 보도에 따르면 네 회사가 서로 다른 AI 비서끼리 업무 데이터를 주고받을 수 있게 하는 컨소시엄을 만들기로 했습니다. 비서를 바꿔도 쌓아 둔 업무 맥락을 이어 쓰게 하되 일부 사용자 정보는 비공개로 지키는 방향입니다. 에이전트 연결 표준을 먼저 내놓은 앤트로픽과 구글은 서명 기업에 없었습니다.</p>
+        <span class="stamp">해외 · 12/7(현지) 보도 · 제휴·표준</span>
+      </li>
+      <li>
+        <h3>앤트로픽 CEO "중국 빠진 일방적 개발 중단은 안 돼"</h3>
+        <p>다리오 아모데이 CEO는 중국까지 포함해 검증 가능한 전 세계적 감속이 아니라면 업계가 혼자 멈춰서는 안 된다는 입장을 밝혔습니다. 동시에 자사 차기 대형 모델의 사전학습을 최소 6주 늦추고 100명 넘는 기술 인력을 보안·정렬 업무로 돌렸다고 했습니다. 시장은 이를 AI 개발 속도 둔화 신호로 받아들이며 기술주 약세 요인 중 하나로 꼽았습니다.</p>
+        <span class="stamp">해외 · 12/7(현지) 전후 보도 · 안전·규제</span>
+      </li>
+      <li>
+        <h3>오픈AI 매출 정체 보도 여진…오라클 등 AI 인프라주 부담</h3>
+        <p>월스트리트저널은 오픈AI의 연환산 매출이 11월 말 약 500억 달러로 9월 수준에 머물러, 4분기 내부 목표를 20%가량 밑돈다고 보도했습니다. 지난달 출시한 최신 모델의 성과가 기대에 못 미친 점이 원인으로 거론됐고, 오픈AI와 대형 계약을 맺은 오라클이 9.4% 떨어지는 등 'AI 거품' 논쟁이 다시 커졌습니다.</p>
+        <span class="stamp">해외 · 12/4~7 보도 · 실적·투자</span>
+      </li>
+      <li>
+        <h3>SK하이닉스 자회사 솔리다임, 450억 달러 뉴욕 낸드 공장 계획 철회</h3>
+        <p>로이터 보도에 따르면 솔리다임이 뉴욕주에 짓기로 했던 낸드플래시 공장 2곳 계획을 접었고, 현지 당국은 3일 통보를 받았습니다. 중국 다롄 공장용 미국산 장비 수출 허가가 나오지 않은 점과 낸드 시장 둔화가 배경으로 꼽힙니다. AI 칩용 HBM과는 별개 사업이며, 회사는 "확정된 사항은 없다"는 입장입니다.</p>
+        <span class="stamp">국내외 · 12/4~7 보도 · 반도체·투자</span>
+      </li>
+      <li>
+        <h3>네이버·카카오 AI 비서 출시 임박…카카오 'i' 브랜드 사이트는 21일 종료</h3>
+        <p>네이버는 검색·쇼핑·예약·지도·결제를 한 앱에 묶은 개인형 AI 에이전트를 이달 중 공개할 것으로 보이고, 카카오는 카카오톡 기반 '카나나 스페이스'를 이달 비공개 베타로 시험합니다. 카카오는 AI 전략을 카나나 중심으로 재편하며 '카카오 i' 홈페이지와 개발자 문서 사이트를 21일 닫습니다.</p>
+        <span class="stamp">국내 · 12/7 보도 · 플랫폼·제품</span>
+      </li>
+      <li>
+        <h3>정부 '모두의 AI' 서비스 15일 출시…SKT·KT·카카오 각자 공개</h3>
+        <p>정부 사업으로 추진되는 '모두의 AI' 서비스가 오는 15일 세 컨소시엄에서 각각 나옵니다. 카카오는 '톡톡박사'라는 이름을 쓰며, 이미 이용자를 빠르게 늘리는 챗GPT와 AI 비서 앱 피클 등과 국내 시장에서 정면으로 맞붙게 됩니다.</p>
+        <span class="stamp">국내 · 12/7 보도 · 정책·제품</span>
+      </li>
+    </ol>
+  </section>
+  <div class="takeaway">
+    <div class="en">Bottom line</div>
+    <h2>오늘 기억할 세 가지</h2>
+    <ul>
+      <li>수원은 오늘 8~10도로 흐리고 비가 오다가 늦은 오후에 그칩니다. 내일은 새벽부터 다시 비가 오고 기온이 4~8도로 내려가니 우산과 겉옷을 챙기세요.</li>
+      <li>코스피는 어제 5,223.94(-0.34%)로 버텼지만, 밤사이 뉴욕은 테슬라 합병 무산과 엔비디아 약세로 나스닥이 1.49% 빠졌습니다. 오늘 반도체주 흐름과 외국인 매도 지속 여부를 보세요.</li>
+      <li>9일(현지) 엔비디아 보고서 제출, 같은 주 수요일 연준 결정이 이번 주 양대 변수입니다. 국내에서는 네이버·카카오 AI 비서와 15일 '모두의 AI' 출시로 에이전트 경쟁이 본격화합니다.</li>
+    </ul>
+  </div>
+  <div class="sources">
+    <h4>출처 확인하기</h4>
+    <a href="https://www.weather.go.kr/w/forecast/overall/short-term.do" target="_blank" rel="noopener">기상청 날씨누리 · 단기예보</a>
+    <a href="https://daily.hankooki.com/news/articleView.html?idxno=1433085" target="_blank" rel="noopener">데일리한국 · 오늘(8일)의 날씨, 전국 곳곳 비</a>
+    <a href="https://www.newsinside.kr/news/articleView.html?idxno=5066479" target="_blank" rel="noopener">뉴스인사이드 · 수원시 영통구 오늘의 날씨</a>
+    <a href="https://www.kdfnews.com/news/articleView.html?idxno=191916" target="_blank" rel="noopener">한국면세뉴스 · 수도권 늦은 오후 비 그쳐</a>
+    <a href="https://www.theonetv.kr/news/articleView.html?idxno=257002" target="_blank" rel="noopener">OBC 더원방송 · 경기지역 겨울비, 내일 다시 비·눈</a>
+    <a href="https://www.incheontoday.com/news/articleView.html?idxno=327415" target="_blank" rel="noopener">인천투데이 · 수도권 10일까지 비, 다음 주 영하권</a>
+    <a href="https://www.news1.kr/photos/8251396" target="_blank" rel="noopener">뉴스1 · 코스피 0.34% 내린 5,223.94 마감</a>
+    <a href="https://www.foeconomy.co.kr/id/95acWrBtt2wUgzqp9oGO" target="_blank" rel="noopener">증시 레이더 · 코스피 5,223.94 마감, 외국인 매도</a>
+    <a href="https://m.news.nate.com/view/20261207n24126" target="_blank" rel="noopener">네이트 뉴스 · 하락 마감한 코스피·환율</a>
+    <a href="https://www.hankyung.com/article/2026120853716" target="_blank" rel="noopener">한국경제 · 스페이스X·테슬라 합병 무산, 나스닥 1.49%↓</a>
+    <a href="https://www.fnnews.com/news/202612080626501529" target="_blank" rel="noopener">파이낸셜뉴스 · 기술주 사흘째 약세, 테슬라 10.4% 폭락</a>
+    <a href="https://cbci.co.kr/news/articleView.html?idxno=634284" target="_blank" rel="noopener">CBC뉴스 · 테슬라 10.36%·엔비디아 5.72% 급락</a>
+    <a href="https://www.fool.com/coverage/stock-market-today/2026/12/07/stock-market-today-dec-7-nasdaq-tumbles-as-nvidia-s-ceo-controversy-and-anthropic-s-ai-slowdown-warning-rattle-wall-street/" target="_blank" rel="noopener">Motley Fool · Stock Market Today, Dec. 7</a>
+    <a href="https://inews24.com/view/2034874" target="_blank" rel="noopener">아이뉴스24 · AI·반도체주 급락, FOMC 경계</a>
+    <a href="https://m.news.nate.com/view/20261208n02850" target="_blank" rel="noopener">네이트 뉴스 · 엔비디아·MS·오픈AI·노션 에이전트 데이터 컨소시엄</a>
+    <a href="https://www.blockmedia.co.kr/archives/1175940" target="_blank" rel="noopener">블록미디어 · AI 에이전트 연합 결성</a>
+    <a href="https://foxbusiness.com/fox-news-tech/anthropic-ceo-backs-ai-pause-one-condition" target="_blank" rel="noopener">Fox Business · Anthropic CEO on AI pause and China</a>
+    <a href="https://m.news.nate.com/view/20261207n03244" target="_blank" rel="noopener">네이트 뉴스 · 엔비디아·오픈AI 겹악재, AI 거품론 재점화</a>
+    <a href="https://www.hankyung.com/article/2026120510407" target="_blank" rel="noopener">한국경제 · SK하이닉스, 뉴욕 투자 철회 보도</a>
+    <a href="https://www.newspim.com/news/view/20261205000007" target="_blank" rel="noopener">뉴스핌 · SK하이닉스 450억 달러 美 공장 계획 철회</a>
+    <a href="https://www.newspim.com/news/view/20261207000637" target="_blank" rel="noopener">뉴스핌 · 네이버·카카오의 반격</a>
+    <a href="https://www.ddaily.co.kr/page/view/2026120718012355081" target="_blank" rel="noopener">디지털데일리 · 카카오, '카카오 i' 홈페이지 닫는다</a>
+    <a href="https://m.news.nate.com/view/20261207n01598" target="_blank" rel="noopener">네이트 뉴스 · 8일 후 나오는 '모두의 AI'</a>
+  </div>
+  <footer>
+    Claude가 공개 자료를 종합해 자동 생성한 브리핑입니다. 수치는 작성 시점 기준이며, 투자 판단의 근거로 삼기 전에 원문과 실시간 시세를 반드시 확인하세요. 투자 자문이 아닙니다.
+  </footer>
+</div>
+</body>
+</html>
